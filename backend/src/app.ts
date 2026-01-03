@@ -31,6 +31,7 @@ console.log('✅ Rotas essenciais carregadas');
 // 🔗 Integração Aletheia
 import aletheiaIntegrationRoutes from './routes/aletheiaIntegration.routes';
 import webhooksRoutes from './routes/webhooks.routes';
+import limitsRoutes from './routes/limits';
 console.log('✅ Rotas de integração carregadas');
 
 // Middlewares globais
@@ -108,6 +109,9 @@ app.use('/api/churches', churchModulesRoutes);
 // 🔗 Integração Aletheia
 app.use('/api/aletheia', aletheiaIntegrationRoutes);
 app.use('/webhooks', webhooksRoutes);
+
+// 📊 Rotas de Limites e Quotas
+app.use('/api/hub', limitsRoutes);
 
 // Rotas para arquivos estáticos
 app.use('/uploads', express.static('uploads'));
