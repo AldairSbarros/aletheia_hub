@@ -1,13 +1,14 @@
 # =====================================================
-# STAGE 1: Build TypeScript → JavaScript
+# STAGE 1: Build TypeScript → JavaScript (usando Babel)
 # =====================================================
-FROM node:23-alpine AS builder
+FROM node:22-alpine AS builder
 
 WORKDIR /app
 
 # Copiar apenas package files primeiro (cache layer)
 COPY package*.json ./
 COPY tsconfig.json ./
+COPY .babelrc ./
 
 # Instalar dependências (incluindo dev para build)
 RUN npm ci
@@ -16,13 +17,13 @@ RUN npm ci
 COPY src ./src
 COPY prisma ./prisma
 
-# Build TypeScript (inclui copy do swagger via postbuild)
+# Build usando Babel (mais rápido e sem problemas de tipos)
 RUN npm run build:prod
 
 # =====================================================
 # STAGE 2: Production Runtime
 # =====================================================
-FROM node:23-alpine AS production
+FROM node:22-alpine AS production
 
 WORKDIR /app
 

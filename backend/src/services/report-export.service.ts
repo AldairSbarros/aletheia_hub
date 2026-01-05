@@ -204,7 +204,7 @@ export class ReportExportService {
       return {
         url: publicUrl,
         filename,
-        size: buffer.length
+        size: buffer.byteLength
       };
     } catch (error) {
       throw new Error(`Erro ao exportar para Excel: ${error}`);

@@ -144,7 +144,7 @@ export class SermonSearchService {
             videoUrl: true,
             documentUrl: true,
             dataPregacao: true,
-            duracao_minutos: true,
+            duracaoMinutos: true,
             visualizacoes: true,
             downloads: true,
             publico: true,
@@ -193,10 +193,7 @@ export class SermonSearchService {
     
     try {
       const sermao = await prisma.sermao.findUnique({
-        where: { slug },
-        include: {
-          // Incluir relacionamentos se existirem
-        }
+        where: { slug }
       });
       
       return sermao;
@@ -364,7 +361,7 @@ export class SermonSearchService {
           tema: true,
           textoBase: true,
           dataPregacao: true,
-          duracao_minutos: true,
+          duracaoMinutos: true,
           visualizacoes: true,
           audioUrl: true,
           slug: true
