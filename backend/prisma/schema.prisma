@@ -385,13 +385,54 @@ model Log {
 }
 
 model Sermao {
-  id        Int      @id @default(autoincrement())
-  titulo    String
-  textoBase String
-  conteudo  String
-  data      DateTime @default(now())
-  pastorId  Int
-  igrejaId  Int
+  id                Int       @id @default(autoincrement())
+  titulo            String
+  textoBase         String    // Referência bíblica (ex: "João 3:16-21")
+  conteudo          String    @db.Text // Conteúdo completo do sermão
+  pregador          String?   // Nome do pregador
+  tema              String?   // Tema principal
+  
+  // Metadata e organização
+  categoriaId       Int?
+  tags              Json?     // Array de tags: ["salvacao", "fe", "amor"]
+  
+  // Arquivos associados
+  audioUrl          String?   @db.VarChar(500)
+  videoUrl          String?   @db.VarChar(500)
+  documentUrl       String?   @db.VarChar(500) // PDF, DOCX
+  transcript        String?   @db.Text // Transcrição automática
+  
+  // Informações adicionais
+  duracaoMinutos    Int?      // Duração em minutos
+  palavras          Int?      // Contagem de palavras
+  tempoLeituraMin   Int?      // Tempo de leitura estimado
+  
+  // Analytics
+  visualizacoes     Int       @default(0)
+  downloads         Int       @default(0)
+  
+  // Visibilidade e compartilhamento
+  publico           Boolean   @default(false)
+  slug              String?   @unique // Para URL pública: /sermons/public/{slug}
+  
+  // Geração IA
+  geradoPorIa       Boolean   @default(false)
+  metadataGeracao   Json?     // Parâmetros usados na geração: {personalidade, nivel, formato}
+  
+  // Datas e relacionamentos
+  data              DateTime  @default(now())
+  dataPregacao      DateTime?
+  criadoEm          DateTime  @default(now())
+  atualizadoEm      DateTime  @updatedAt
+  
+  pastorId          Int
+  igrejaId          Int
+  
+  @@index([igrejaId])
+  @@index([categoriaId])
+  @@index([publico])
+  @@index([slug])
+  @@index([dataPregacao])
 }
 
 model EnderecoIgreja {
